@@ -25,7 +25,7 @@
 
                 brew install cmake
 
-* Dependencies from TileDB
+* Other Dependencies for underlying array storage manager
     * Zlib headers and libraries
     * OpenSSL headers and libraries
     * libuuid headers and libraries
@@ -60,7 +60,7 @@
                 sudo apt-get install g++-4.9
                 sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-4.9 60 
 
-* [Google Protocol Buffer](https://github.com/google/protobuf) Google protocol buffer is a mandatory pre-requisite version 0.4.0 onward. We use protocol buffers to exchange configuration parameters, headers and callset/sample id to TileDB row index between Java and C++. Note that Ubuntu-14.04 LTS as well as CentOS 6 and 7 releases use protobuf version 2.5.0. However, we specifically depend on protobuf version 3.0.2. We recommend to build it locally and link it using appropriate environment variables and not overwrite existing system protobuf version. To build protobuf from source:
+* [Google Protocol Buffer](https://github.com/google/protobuf) Google protocol buffer is a mandatory pre-requisite version 0.4.0 onward. We use protocol buffers to exchange configuration parameters, headers and callset/sample id to GenomicsDB row index between Java and C++. Note that Ubuntu-14.04 LTS as well as CentOS 6 and 7 releases use protobuf version 2.5.0. However, we specifically depend on protobuf version 3.0.2. We recommend to build it locally and link it using appropriate environment variables and not overwrite existing system protobuf version. To build protobuf from source:
 
         git clone https://github.com/google/protobuf
         cd protobuf
@@ -77,11 +77,11 @@ On MacOSX:
 * *NOTE*: We use git submodules to pull in the remaining mandatory dependencies - you can skip directly to the 
 [[optional pre-requisites|Compiling-GenomicsDB#optional-pre-requisites]] section if you do not wish to manually fetch 
 and build the following mandatory dependencies.
-* TileDB
+* TileDB(Underlying Array Storage Manager)
 
-        git clone https://github.com/Intel-HLS/TileDB.git
+        git clone https://github.com/OmicsDataAutomation/TileDB.git
 
-* [Rapidjson library](https://github.com/miloyip/rapidjson): Parameters are passed to TileDB tools/examples through a JSON file - Rapidjson is used to parse this JSON file. The library is a header-only library - no compilation needed.
+* [Rapidjson library](https://github.com/miloyip/rapidjson): Parameters are passed to GenomicsDB tools/examples through a JSON file - Rapidjson is used to parse this JSON file. The library is a header-only library - no compilation needed.
 
         git clone https://github.com/miloyip/rapidjson
 
@@ -114,7 +114,7 @@ with reasonably new versions of OpenMPI, MPICH and MVAPICH2.
 
             brew install mpich
 
-* _For importing CSV files_: If you wish to import [[CSV data into TileDB|Importing-CSVs-into-GenomicsDB]], then you need 
+* _For importing CSV files_: If you wish to import [[CSV data into GenomicsDB|Importing-CSVs-into-GenomicsDB]], then you need 
 [libcsv](https://sourceforge.net/projects/libcsv/). You also need to pass special flags while invoking make (see below).
 
     * On CentOS/RedHat systems: if you have the [EPEL repo](https://fedoraproject.org/wiki/EPEL) installed and enabled, you 
@@ -145,7 +145,7 @@ can install the libcsv packages using yum:
 * Get the right branch based on what you wish to do - see the other pages for which branch to get. If you do not know which branch to use, the *master* branch is your best bet.
 * To get dependencies using git submodule, run:
 
-        git clone --recursive https://github.com/Intel-HLS/GenomicsDB.git
+        git clone --recursive https://github.com/GenomicsDB/GenomicsDB.git
 
 * If you have an existing git repository and wish to pull in the latest changes:
 
@@ -228,7 +228,7 @@ If you have downloaded and compiled the dependencies manually, use the following
 
         #release mode - O3, NDEBUG - assertions disabled
         cmake <source_dir> -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=<install_dir> -DLIBCSV_DIR=<libcsv_dir> \
-          -DHTSLIB_SOURCE_DIR=<TileDB_dir>
+          -DHTSLIB_SOURCE_DIR=<HTSLIB_dir>
 
 * To enable light-weight profiling
 
