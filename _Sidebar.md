@@ -1,5 +1,5 @@
 * **[[Overview of GenomicsDB|Home]]**
-    * [[Basic TileDB/GenomicsDB terminology | Basic-TileDB-GenomicsDB-terminology ]]
+    * [[Basic GenomicsDB terminology | Basic-TileDB-GenomicsDB-terminology ]]
     * [[GenomicsDB setup in a multi-node cluster|GenomicsDB-setup-in-a-multi-node-cluster]]
 * **[[Compiling GenomicsDB|Compiling-GenomicsDB]]**
     * [[Requirements | Compiling-GenomicsDB#requirements ]]
@@ -7,12 +7,12 @@
         * [[Building GenomicsDB Version 0.4.0]]
         * [[Building GenomicsDB Version 0.3.0]]
 * **Importing variant data into GenomicsDB**
-    * [[Create a TileDB workspace | Create-a-TileDB-workspace]]
+    * [[Create a workspace | Create-a-TileDB-workspace]]
     * [[Importing data from VCFs/gVCFs into TileDB/GenomicsDB| Importing-VCF-data-into-GenomicsDB]]
     * [[Importing data from CSVs into TileDB/GenomicsDB| Importing-CSVs-into-GenomicsDB]]
-    * [[Incremental import into TileDB/GenomicsDB|Incremental-import-into-GenomicsDB]]
+    * [[Incremental import into GenomicsDB|Incremental-import-into-GenomicsDB]]
     * [[Overlapping variant calls in a sample|Overlapping-variant-calls-in-a-sample ]]
-    * [[Java interface for importing VCF/CSV files into TileDB/GenomicsDB|Java-interface-for-importing-VCF-CSV-files-into-TileDB-GenomicsDB]]
+    * [[Java interface for importing VCF/CSV files into GenomicsDB|Java-interface-for-importing-VCF-CSV-files-into-TileDB-GenomicsDB]]
     * [[Dealing with multiple GenomicsDB partitions | Dealing-with-multiple-GenomicsDB-partitions ]]
 * **[[Querying GenomicsDB|Querying-GenomicsDB]]**
     * [[Query result formats|Querying-GenomicsDB#query-result-format]]
