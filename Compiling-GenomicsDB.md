@@ -6,7 +6,7 @@
 
 ## Requirements:
 ### Mandatory pre-requisites:
-* We have tested TileDB/GenomicsDB on the following platforms:
+* We have tested GenomicsDB on the following platforms:
     * GNU/Linux:
         * CentOS 6 and 7 (almost identical to RHEL 6 and 7). Most of our heavy testing is performed on CentOS-7 systems.
         * Ubuntu Trusty (14.04)
@@ -101,7 +101,7 @@ it does not. You may lose some performance during loading without OpenMP.
 
 * _For executables_:  If you wish to produce any of the executables provided by GenomicsDB, an MPI compiler, library and runtime are required. We have tested
 with reasonably new versions of OpenMPI, MPICH and MVAPICH2.
-    If you wish to only build the combined TileDB/GenomicsDB shared library and the Java jar (see below), an MPI compiler is not needed.
+    If you wish to only build the combined GenomicsDB shared library and the Java jar (see below), an MPI compiler is not needed.
     * On CentOS/RedHat systems:
 
             sudo yum install mpich-devel
@@ -236,7 +236,7 @@ If you have downloaded and compiled the dependencies manually, use the following
         cmake <source_dir> -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=<install_dir> -DLIBCSV_DIR=<libcsv_dir> \
           -DDO_PROFILING=True
 
-## Java and Apache Spark interface for TileDB/GenomicsDB
+## Java and Apache Spark interface for GenomicsDB
 * With the BUILD_JAVA flag enabled, the build environment compiles both Java and Apache Spark interfaces of GenomicsDB.
 * Remember to use Java SDK version 8 - you must have the right Java executable in your PATH or must set the JAVA_HOME 
 environment variable correctly.
@@ -245,7 +245,7 @@ environment variable correctly.
         
         cmake <source_dir> -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=<install_dir> -DBUILD_JAVA=1
         
-    You don't need an MPI compiler and library to only build the jar and the shared TileDB/GenomicsDB library (no 
+    You don't need an MPI compiler and library to only build the jar and the shared GenomicsDB library (no 
 executables will be built).
 
         cmake <source_dir> -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=<install_dir> -DBUILD_JAVA=1 \
@@ -273,7 +273,7 @@ section:
 
 * The following libraries should be statically linked in:
     * libgcc: We use the option "-static-libgcc"
-    * stdc++: We use the option "-static-libstdc++" while building TileDB/GenomicsDB to create portable binaries. Please 
+    * stdc++: We use the option "-static-libstdc++" while building GenomicsDB to create portable binaries. Please 
 ensure that your build system has the static version of this library installed.
         * On CentOS/RedHat systems:
 
