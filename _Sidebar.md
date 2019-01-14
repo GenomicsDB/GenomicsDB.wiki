@@ -1,5 +1,5 @@
 * **[[Overview of GenomicsDB|Home]]**
-    * [[Basic GenomicsDB terminology | Basic-TileDB-GenomicsDB-terminology ]]
+    * [[Basic GenomicsDB terminology | Basic-GenomicsDB-terminology ]]
     * [[GenomicsDB setup in a multi-node cluster|GenomicsDB-setup-in-a-multi-node-cluster]]
 * **[[Compiling GenomicsDB|Compiling-GenomicsDB]]**
     * [[Requirements | Compiling-GenomicsDB#requirements ]]
