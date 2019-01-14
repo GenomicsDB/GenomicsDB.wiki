@@ -9,16 +9,16 @@ The import program can handle block compressed and indexed VCFs, gVCFs, BCFs and
 can *NOT* handle such VCFs. Make sure you use tools like [bcftools](https://github.com/samtools/bcftools) to collapse 
 multiple lines with the same position into a single line. Example commands are [[provided here|Useful-external-tools#collapse-multiple-lines-with-the-same-genomic-position-into-a-single-line]].
 * In a multi-node environment, you must decide:
-    * How to [[partition your data in TileDB|GenomicsDB-setup-in-a-multi-node-cluster]].
+    * How to [[partition your data in GenomicsDB|GenomicsDB-setup-in-a-multi-node-cluster]].
     * How your VCF files are accessed by the import program:
         * On a shared filesystem (NFS, Lustre etc) accessible from all nodes.
         * If you are partitioning data by rows, your files can be scattered across local filesystems on multiple machines; each filesystem accessible only by the node on which it is mounted. Currently, such a setup isn't supported for column partitioning.
 
 ## Information about VCFs for the import program
 There are 3 pieces of information that the import program needs:
-* Mapping contigs to disjoint column intervals: By assigning disjoint column intervals to each contig in the VCF, we are creating a "flattened" genomic co-ordinate space. Each position in a contig will correspond to a particular column value in TileDB. TileDB column ids are 0-based. Reminder: the position information displayed in a VCF (but not a BCF) is 1-based.
-* Mapping row id to samples/CallSets: Each sample/CallSet name must be assigned a unique row id in a TileDB array
-* Fields information: The user must pass information about the fields that are required to be imported into TileDB from the VCF.
+* Mapping contigs to disjoint column intervals: By assigning disjoint column intervals to each contig in the VCF, we are creating a "flattened" genomic co-ordinate space. Each position in a contig will correspond to a particular column value in GenomicsDB. Reminder: GenomicsDB column ids are 0-based whereas the position information displayed in a VCF (but not a BCF) is 1-based.
+* Mapping row id to samples/CallSets: Each sample/CallSet name must be assigned a unique row id in a GenomicsDB array
+* Fields information: The user must pass information about the fields that are required to be imported into GenomicsDB from the VCF.
 
 The three pieces of information listed above are passed to the import tool through a JSON file which we refer to as the **_vid_mapping_file_**. A sample JSON file is shown:
 
@@ -50,7 +50,7 @@ The three pieces of information listed above are passed to the import tool throu
     * It's the user's responsibility to ensure that each contig/chromosome is identified by a unique name in the JSON file.
 * _\<contig_info\>_ is a dictionary with the following mandatory elements:
     * _length_ (integer): Specifies the length of the contig
-    * _tiledb_column_offset_ (integer): Specifies the column id at which the current contig begins in the TileDB array. In the above example, contig "1" spans columns [0:249250620] and contig "2" begins at column 249250621. It's the user's responsibility to ensure that no two contigs have overlapping column intervals.
+    * _tiledb_column_offset_ (integer): Specifies the column id at which the current contig begins in the GenomicsDB array. In the above example, contig "1" spans columns [0:249250620] and contig "2" begins at column 249250621. It's the user's responsibility to ensure that no two contigs have overlapping column intervals.
 
 ### Fields information
 * The "_fields_" field is a dictionary of _\<field_name\> : \<field_info\>_ entries.
@@ -65,7 +65,7 @@ The three pieces of information listed above are passed to the import tool throu
             * "R": Number of alleles (including reference allele)
             * "G": Number of possible genotypes
             * "PP" or "Phased_Ploidy": Ploidy with phase information. This is the recommended length descriptor for the GT field.
-            * "P": Ploidy without phase information - this was the length descriptor used for the GT field in older versions of GenomicsDB. The use of "P" is discouraged - it's maintained for backward compatibility. If you have an existing TileDB/GenomicsDB array where the GT field did not store phase information, then you must continue to use "P" as the length descriptor (no phase) for the array. New arrays can and should be created with the phase information stored.
+            * "P": Ploidy without phase information - this was the length descriptor used for the GT field in older versions of GenomicsDB. The use of "P" is discouraged - it's maintained for backward compatibility. If you have an existing GenomicsDB array where the GT field did not store phase information, then you must continue to use "P" as the length descriptor (no phase) for the array. New arrays can and should be created with the phase information stored.
             * "VAR": The variable length field is terminated by a vector end entry.
             
             **NOTE:** It is important to specify the _length_ field correctly as the decision about which fields need re-ordering based on allele order during query time are determined by the _length_ field. For example, the field "PL" needs to be re-ordered if the allele order changes. The program knows about this because the _length_ field is set to "G".
@@ -83,10 +83,10 @@ The three pieces of information listed above are passed to the import tool throu
                 * RAW_MQ: sum
             * QUAL field: set to missing
 
-            An INFO field will be imported into the TileDB/GenomicsDB array irrespective of whether the combine operation is specified (in the JSON or in the source code) or not. However, if an INFO field needs to be produced in the [[ combined VCF | Querying-GenomicsDB#producing-combined-gvcf]] or the [[ combined VariantContext objects in the Java interface | Querying-GenomicsDB#javajni-interface ]], it needs to have a valid combine operation specified (either in the vid JSON or in the source code). If the combine operation is not specified, the INFO field will not be included in the combined VCF and VariantContext records. A warning message is posted for each INFO field that will be omitted.
+            An INFO field will be imported into the GenomicsDB array irrespective of whether the combine operation is specified (in the JSON or in the source code) or not. However, if an INFO field needs to be produced in the [[ combined VCF | Querying-GenomicsDB#producing-combined-gvcf]] or the [[ combined VariantContext objects in the Java interface | Querying-GenomicsDB#javajni-interface ]], it needs to have a valid combine operation specified (either in the vid JSON or in the source code). If the combine operation is not specified, the INFO field will not be included in the combined VCF and VariantContext records. A warning message is posted for each INFO field that will be omitted.
 
 ### Samples/CallSets
-The value of the field "_callset_mapping_file_" is a string containing the path to a JSON file that maps sample/CallSet names to row ids in the TileDB array. By separating the sample/CallSet mappings into a different JSON file, users can create many different callset mapping files and use them with a single contig mapping and fields information JSON (shown above).
+The value of the field "_callset_mapping_file_" is a string containing the path to a JSON file that maps sample/CallSet names to row ids in the GenomicsDB array. By separating the sample/CallSet mappings into a different JSON file, users can create many different callset mapping files and use them with a single contig mapping and fields information JSON (shown above).
 
 An example callset mapping file is shown below:
 
@@ -115,7 +115,7 @@ An example callset mapping file is shown below:
 * _\<callset_info\>_ is a dictionary containing the following entries:
     * Mandatory entries
         * _filename_ (string): path to the VCF file
-        * _row_idx_ (integer): row id in TileDB corresponding to this sample/CallSet. It's the user's responsibility to ensure that no two samples/CallSets have the same row id.
+        * _row_idx_ (integer): row id in GenomicsDB corresponding to this sample/CallSet. It's the user's responsibility to ensure that no two samples/CallSets have the same row id.
     * Optional entries
         * _idx_in_file_ (integer, default 0): VCF files can contain multiple samples. This parameter specifies the sample idx (0-based) of the current sample in the VCF file's header. For the above example JSON, the header line corresponding to samples in the VCF file is shown:
 
@@ -164,7 +164,7 @@ The import program needs additional parameters that control how the program runs
   * _column_partitions_ (mandatory if _row_based_partitioning_=_false_, else optional): This field is a list/array of dictionaries. Each dictionary describes the column partition.
       * _begin_ (mandatory, type: integer): Describes the column id at which the current partition begins
       * _end_ (optional, type: integer): Describes the column id at which the current partition ends (inclusive)
-      * _workspace, array_ (optional, type: strings): If creating a TileDB array, these parameters [[specify the directories where the TileDB array data will be stored|Basic-TileDB-GenomicsDB-terminology]].
+      * _workspace, array_ (optional, type: strings): If creating a GenomicsDB array, these parameters [[specify the directories where the GenomicsDB array data will be stored|Basic-TileDB-GenomicsDB-terminology]].
       * _vcf_output_filename_ (optional, type:string): If producing a combined GVCF, then this parameter specifies the path at which the output VCF will be created. If this parameter is omitted but _produce_combined_vcf_ is _true_, then the output VCF is printed on stdout.
 
     The program sorts column partitions (in increasing order) and determines the end values (if not specified). For the last partition, if the end is not specified, then it's assumed to be INT64_MAX. In the above example, the column partitions are [0:999] and [1000:INT64_MAX] respectively.
@@ -204,7 +204,7 @@ hold at least 1 VCF line;i.e. _X_ must be bigger than the largest VCF line among
   When producing a combined VCF, the options described in [[this wiki page|Combined-VCF-options]] can be specified in the loader JSON file.
 
 * Parameters relevant when using the write API (for example the Java write API):
-  * _ignore_cells_not_in_partition_ (type: boolean, optional, default: _false_): When using the write API (for example, the [[ Java write API | Java-interface-for-importing-VCF-CSV-files-into-TileDB-GenomicsDB#mode-2-java-api-for-importing-variantcontext-objects ]]) for importing data into a [[ multi-partition TileDB/GenomicsDB array  | GenomicsDB-setup-in-a-multi-node-cluster ]], if records NOT belonging to the current partition are encountered, an exception will be thrown. Setting this parameter to _true_ will cause the program to silently ignore such records.
+  * _ignore_cells_not_in_partition_ (type: boolean, optional, default: _false_): When using the write API (for example, the [[ Java write API | Java-interface-for-importing-VCF-CSV-files-into-TileDB-GenomicsDB#mode-2-java-api-for-importing-variantcontext-objects ]]) for importing data into a [[ multi-partition GenomicsDB array  | GenomicsDB-setup-in-a-multi-node-cluster ]], if records NOT belonging to the current partition are encountered, an exception will be thrown. Setting this parameter to _true_ will cause the program to silently ignore such records.
 
     If you are not using the write API, this parameter is not useful.
 
