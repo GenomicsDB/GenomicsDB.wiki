@@ -32,14 +32,14 @@ you can simply use:
 ### Scenario 2: Partitions are located on a shared filesystem (such as NFS, Lustre etc) or multiple partitions may be hosted on a single filesystem
 In this case, each partition must be located on a separate directory. Hence, fields such _workspace_, _array_, _vcf_output_filename_ etc should be unique for each partition. This information can be specified in the loader and query JSON files as lists (either as list of strings or as a list of dictionaries with the parameter specified in each dictionary).
 
-## My input data is in multiple files, one file per sample/CallSet (or row) and I wish to import data into TileDB/GenomicsDB  partition(s)
-Generally, input data, such as variants produced by variant calling pipelines, is located in multiple files (VCF), one file per sample/CallSet (or a small set of samples/CallSets per file). Each file contains data from all genomic positions for the sample/CallSet. Users may wish to import data from a set of such files into multiple TileDB/GenomicsDB partitions which may be located on different machines.
+## My input data is in multiple files, one file per sample/CallSet (or row) and I wish to import data into GenomicsDB  partition(s)
+Generally, input data, such as variants produced by variant calling pipelines, is located in multiple files (VCF), one file per sample/CallSet (or a small set of samples/CallSets per file). Each file contains data from all genomic positions for the sample/CallSet. Users may wish to import data from a set of such files into multiple GenomicsDB partitions which may be located on different machines.
 
 * If you are using a shared filesystem such as NFS, Lustre etc to host your input variant files (example VCF files), there is no blocker since every machine has access to all the files.
 * If you do not have a shared filesystem, then you might run into issues. Copying all the input files to every machine on which a GenomicsDB partition will be hosted may not be a feasible solution since a machine may not have enough disk space to store all the data from all the samples.
 
 ### Partitioned by row (or sample/CallSet)
-Importing data into a TileDB/GenomicsDB array partitioned by row is relatively easy. Each import process for each partition needs to access only the files which contain the samples/CallSets assigned to the partition. Thus, even if there is no shared filesystem, then only a subset of input files, corresponding to the samples/CallSets assigned to the partition(s) on a machine, needs to be copied to the machine. Once each machine can access the files assigned to the partitions on the machine, _vcf2tiledb_ can be run to import data.
+Importing data into a GenomicsDB array partitioned by row is relatively easy. Each import process for each partition needs to access only the files which contain the samples/CallSets assigned to the partition. Thus, even if there is no shared filesystem, then only a subset of input files, corresponding to the samples/CallSets assigned to the partition(s) on a machine, needs to be copied to the machine. Once each machine can access the files assigned to the partitions on the machine, _vcf2tiledb_ can be run to import data.
 
 ### Partitioned by column (or genomic position)
 Certain tools (for example, GATK GenotypeGVCFs) require data from all samples for each genomic position on which they operate. When running such an analysis on a large number (or range) of genomic positions, it might be beneficial to partition the data by columns. The reason is that all the data is local to a single machine which minimizes inter-machine network traffic.
@@ -83,7 +83,7 @@ For each column partition, the import process needs to access data from all samp
                 "/configs/partition_1_callset_mapping.json"
             ]
         }
-    The produced loader and callset JSON files can then be used directly to import data into TileDB/GenomcisDB.
+    The produced loader and callset JSON files can then be used directly to import data into GenomcisDB.
   * _--split-files-results-directory=\<directory\>_ (optional, type: string): Specifies the path to a directory in which the split files will be created - split files are not created in the same directory as the input file. This also applies to newly created callset and loader JSON files.
 
   _Creating a split file for one column partition for a single input VCF file_: Utility option in case the user wishes to explicitly control the naming of files through a script.
@@ -93,7 +93,7 @@ For each column partition, the import process needs to access data from all samp
   If the `--rank` argument is omitted, the default rank is 0, so the split file will contain data corresponding to partition index 0.
 
 ## How do I determine what bounds to use for column partitions?
-Ideally, we want to have balanced partitions - i.e., all partitions should have approximately the same amount of data. If partitions are not balanced, downstream queries and tools will overload certain machines and will lead to increased execution times (and poor resource utilization). In TileDB/GenomicsDB, it is preferable to have partitions with approximately equal number of cells.
+Ideally, we want to have balanced partitions - i.e., all partitions should have approximately the same amount of data. If partitions are not balanced, downstream queries and tools will overload certain machines and will lead to increased execution times (and poor resource utilization). In GenomicsDB, it is preferable to have partitions with approximately equal number of cells.
 
 We recommend users create a fine grained histogram over a subset of samples to determine the column partition bounds. For example, if you have 50K WGS samples, pick 1K samples at random and create a histogram with 100K bins over columns (genomic positions). Each bin corresponds to a certain range of genomic positions and the value of each bin corresponds to the number of cells in that bin. To determine the 'best' partition bounds, group the histogram bins into the desired number of partitions such that the number of cells is balanced across all partitions.
 
