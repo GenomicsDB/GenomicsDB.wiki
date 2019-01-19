@@ -1,4 +1,4 @@
-A TileDB workspace must be created before importing any data into a TileDB array - please refer to the [[terminology page|Basic-TileDB-GenomicsDB-terminology]] to find out what a workspace means.
+A TileDB workspace must be created before importing any data into a TileDB array - please refer to the [[terminology page|Basic-GenomicsDB-terminology]] to find out what a workspace means.
 
 ## Creating a workspace
 
