@@ -1,5 +1,5 @@
 # Introduction
-GenomicsDB is built on top of htslib and an array storage system for importing, querying and transforming variant data. Variant data is sparse by nature (sparse relative to the whole genome) and using sparse array data stores is a perfect fit for storing such data. Support of GenomicsDB with other popular sparse array data stores is future work.
+GenomicsDB is built on top of htslib and an internal array storage system for importing, querying and transforming variant data. Variant data is sparse by nature (sparse relative to the whole genome) and using sparse array data stores is a perfect fit for storing such data. Support of GenomicsDB with other popular sparse array data stores is future work.
 
 The GenomicsDB stores variant data in a 2D array where:
 * Each column corresponds to a genomic position (chromosome + position)
