@@ -77,10 +77,6 @@ On MacOSX:
 * *NOTE*: We use git submodules to pull in the remaining mandatory dependencies - you can skip directly to the 
 [[optional pre-requisites|Compiling-GenomicsDB#optional-pre-requisites]] section if you do not wish to manually fetch 
 and build the following mandatory dependencies.
-* TileDB(Underlying Array Storage Manager)
-
-        git clone https://github.com/OmicsDataAutomation/TileDB.git
-
 * [Rapidjson library](https://github.com/miloyip/rapidjson): Parameters are passed to GenomicsDB tools/examples through a JSON file - Rapidjson is used to parse this JSON file. The library is a header-only library - no compilation needed.
 
         git clone https://github.com/miloyip/rapidjson
