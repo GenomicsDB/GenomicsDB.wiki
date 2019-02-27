@@ -1,6 +1,6 @@
 There are two levels of Cloud URI support in GenomicsDB. Using URIs to read in VCF files is covered [[here|Reading-VCF-files-directly-from-S3-or-GCS-or-over-http(s)]]. 
 
-Cloud URIs can also be specified to all tools and GenomicsDB classes```(com.intel.genomicsdb.importer.GenomicsDBImporter and com.intel.genomicsdb.reader.GemomicsDBFeatureReader)```  that create workspaces, load data into arrays and query the arrays from the workspaces via the loader and query json files. The following schemes are currently supported -
+Cloud URIs can also be specified to all tools and GenomicsDB classes```(org.genomicsdb.importer.GenomicsDBImporter and org.genomicsdb.reader.GemomicsDBFeatureReader)```  that create workspaces, load data into arrays and query the arrays from the workspaces via the loader and query json files. The following schemes are currently supported -
 
 * HDFS e.g. hdfs://my-master:9000/my_workspace
 * EMRFS e.g. s3://my-bucket/my_repository/my_workspace
@@ -12,14 +12,14 @@ Examples:
 * consolidate_tiledb_array gs://my-bucket/ws/gdb_partition_1
 * Set workspace paths in the JSON files to point to either local filesystems(e.g. /my_home/my_workspace) or to cloud URIs(e.g hdfs://my-master:9000/my_workspace).
 
-TileDB/GenomicsDB relies on [libhdfs](https://hadoop.apache.org/docs/current/hadoop-project-dist/hadoop-hdfs/LibHdfs.html) to access HDFS. libhdfs invokes the Java VM and uses HDFS' Java API to transfer data.
+GenomicsDB relies on [libhdfs](https://hadoop.apache.org/docs/current/hadoop-project-dist/hadoop-hdfs/LibHdfs.html) to access HDFS. libhdfs invokes the Java VM and uses HDFS' Java API to transfer data.
 
 * [Single Node HDFS](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-common/SingleCluster.html) or
 * [Cluster Setup](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-common/ClusterSetup.html)
 
 Check that libjvm is configured into the library paths```(${LD_LIBRARY_PATH})```. Also, configure the JAVA classpath using ```hadooop classpath --glob```. 
 
-Cloud object storage systems such as S3 and GCS are supported in TileDB/GenomicsDB using the HDFS API as well.
+Cloud object storage systems such as S3 and GCS are supported in GenomicsDB using the HDFS API as well.
 
 * [EMRFS](https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-fs.html) is an implementation of HDFS and GenomicsDB works out of the box as long as the buckets are accessible from HDFS. 
 * For GCS
