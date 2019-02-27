@@ -1,5 +1,5 @@
 ## Query result format
-The sample query tools provided with GenomicsDB source code return data in a JSON format. Query results may be returned as 
+The sample query tools (gt_mpi_gather) provided with GenomicsDB source code return data in a JSON format. Query results may be returned as 
 _VariantCalls_ or _Variants_ depending on command line parameters passed by the user.
 
 _VariantCall_ is in some ways similar to a [GACall as defined by 
