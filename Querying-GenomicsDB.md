@@ -4,8 +4,8 @@ _VariantCalls_ or _Variants_ depending on command line parameters passed by the 
 
 _VariantCall_ is in some ways similar to a [GACall as defined by 
 GA4GH](http://ga4gh.org/ga4gh_api.html#/schema/org.ga4gh.GACall). A _VariantCall_ object contains information stored for 
-a given sample/CallSet for a given location/genomic interval in TileDB, i.e, it contains all the fields stored in the 
-corresponding TileDB array cell. A sample _VariantCall_ formatted as a JSON is shown below:
+a given sample/CallSet for a given location/genomic interval in GenomicsDB, i.e, it contains all the fields stored in the 
+corresponding GenomicsDB array cell. A sample _VariantCall_ formatted as a JSON is shown below:
 
     {
         "row": 2,
