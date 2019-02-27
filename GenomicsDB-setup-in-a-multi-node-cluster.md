@@ -28,4 +28,4 @@ The user must decide how to partition data across multiple nodes in a cluster:
       * No/minimal data aggregation step as all the data for a given column is located within a single partition.
 
       _Con(s)_
-      * Importing data into TileDB may become complex, especially if the initial data is organized as a file per sample/CallSet.
+      * Importing data into GenomicsDB may become complex, especially if the initial data is organized as a file per sample/CallSet.
