@@ -18,7 +18,7 @@ corresponding GenomicsDB array cell. A sample _VariantCall_ formatted as a JSON 
         }
     }
 
-The above example shows a _VariantCall_ object for the sample/CallSet corresponding to row 2 in the TileDB at column
+The above example shows a _VariantCall_ object for the sample/CallSet corresponding to row 2 in the GenomicsDB at column
 17384. Since the VariantCall is a deletion, it spans multiple columns and ends at column 17386 (inclusive). The _fields_ 
 field is self explanatory.
 
@@ -157,7 +157,7 @@ first. Once you setup your JSON configuration files and MPI hostfiles correctly:
     
     mpirun -n <num_processes> -hostfile <hostfile> ./bin/gt_mpi_gather -j <query.json> -l <loader.json> [<other_args>]
 
-To produce a combined GVCF with MPI your TileDB array partitions must be partitioned by column. Each MPI 
+To produce a combined GVCF with MPI your GenomicsDB array partitions must be partitioned by column. Each MPI 
 process will produce a separate combined VCF file corresponding to the query column range assigned to it.
 
 ## Java/JNI interface
