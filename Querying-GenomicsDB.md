@@ -76,7 +76,7 @@ A sample JSON query is shown below:
         "query_attributes" : [ "REF", "ALT", "BaseQRankSum", "MQ", "MQ0", "ClippingRankSum", "MQRankSum", "ReadPosRankSum", "DP", "GT", "GQ", "SB", "AD", "PL", "DP_FORMAT", "MIN_DP" ]
     }
 
-Most of the fields are self-explanatory (take a look at the [[terminology section|Basic-TileDB-GenomicsDB-terminology]]).
+Most of the fields are self-explanatory (take a look at the [[terminology section|Basic-GenomicsDB-terminology]]).
 The following fields are mandatory:
 * _workspace_ (type: string or list of strings)
 * _array_ (type: string or list of strings)
