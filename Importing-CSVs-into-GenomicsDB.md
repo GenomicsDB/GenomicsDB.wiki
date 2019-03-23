@@ -5,11 +5,11 @@ is licensed under the GNU Library or Lesser General Public License version 2.0 (
 So, if you are re-distributing binaries or object files, they may be subject to LGPLv2 terms.
 Please ensure that any binaries/object files you distribute are compliant with LGPLv2.
 You can disable libcsv usage by not setting the USE_LIBCSV and LIBCSV_DIR flags during compilation.
-However, your binaries/executables will not be able to import CSV files into TileDB.
+However, your binaries/executables will not be able to import CSV files into GenomicsDB.
 
 ## CSV format
 Given a variant call at a specific position in the genome for a particular CallSet/sample, the CSV file format supported 
-by GenomicsDB contains one line describing the call. Essentially, each line in the CSV describes one cell in the TileDB 
+by GenomicsDB contains one line describing the call. Essentially, each line in the CSV describes one cell in the GenomicsDB 
 array.
 
 The exact format of the CSV is shown below:
@@ -17,9 +17,9 @@ The exact format of the CSV is shown below:
      <row>,<begin_column>,<end_column>,<REF>,<concatenated_ALT>,<QUAL>,<FILTER_field_specification>[,<other_fields_specification>]
 
 Fixed fields:
-* _row_ (mandatory, type: int64): Row number in TileDB for this sample/CallSet
-* _begin_column_ (mandatory, type: int64): Column in TileDB at which the variant call begins.
-* _end_column_ (mandatory, type: int64): Column in TileDB at which the variant call ends (inclusive).
+* _row_ (mandatory, type: int64): Row number in GenomicsDB for this sample/CallSet
+* _begin_column_ (mandatory, type: int64): Column in GenomicsDB at which the variant call begins.
+* _end_column_ (mandatory, type: int64): Column in GenomicsDB at which the variant call ends (inclusive).
 * _REF_ (mandatory, type:string): Reference allele at the given position.
 * _concatenated_ALT_ (mandatory, type: string): Concatenated alternate alleles separated by the character '|'. For
 example, if a given call has two alternate alleles _TAG_ and _TG_, then the concatenated string would be _TAG|TG_.
@@ -59,7 +59,7 @@ index (0 for reference allele, 1 for the first alternate allele and so on). The 
 of the sample/CallSet and must be specified in the CSV line (since _GT_ is treated as a variable length list).
 
 ## Organizing your data
-* All CSV files imported into a TileDB array must respect the number and order of fields as defined in the 
+* All CSV files imported into a GenomicsDB array must respect the number and order of fields as defined in the 
 _[[vid_mapping_file|Importing-VCF-data-into-GenomicsDB#fields-information]]_.
 * The import program cannot handle CSV files where 2 lines have the same value of _row_ and _begin_column_ - this 
 restriction is similar to that imposed on [[loading VCFs|Importing-VCF-data-into-GenomicsDB#organizing-your-data]].
