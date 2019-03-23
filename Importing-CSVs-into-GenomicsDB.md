@@ -99,7 +99,7 @@ only addition is in the _[[callset_mapping_file|Importing-VCF-data-into-Genomics
 
 By default, the import program assumes all input files are VCFs. The files (file paths) listed under the fields
 _sorted_csv_files_ and _unsorted_csv_files_  are marked as CSV files. Sorted CSV files are assumed to be sorted in 
-[[column-major order|Basic-TileDB-GenomicsDB-terminology]].
+[[column-major order|Basic-GenomicsDB-terminology]].
 
 Unsorted CSV files are first sorted by invoking the
 [GNU sort](https://www.gnu.org/software/coreutils/manual/html_node/sort-invocation.html) command internally. To import 
