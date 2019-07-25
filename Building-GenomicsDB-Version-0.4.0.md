@@ -5,7 +5,7 @@
 
 ## Requirements:
 ###Mandatory pre-requisites:
-* We have tested TileDB/GenomicsDB on the following platforms:
+* We have tested GenomicsDB on the following platforms:
     * GNU/Linux:
         * CentOS 6 and 7 (almost identical to RHEL 6 and 7). Most of our heavy testing is performed on CentOS-7 systems.
         * Ubuntu Trusty (14.04)
@@ -43,7 +43,7 @@
                 sudo apt-get install g++-4.9
                 sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-4.9 60 
 
-* [Google Protocol Buffer](https://github.com/google/protobuf) Google protocol buffer is a mandatory pre-requisite version 0.4.0 onward. We use protocol buffers to exchange configuration parameters, headers and callset/sample id to TileDB row index between Java and C++. Note that Ubuntu-14.04 LTS as well as CentOS 6 and 7 releases use protobuf version 2.5.0. However, we specifically depend on protobuf version 3.0.2. We recommend to build it locally and link it using appropriate environment variables and not overwrite existing system protobuf version. To build protobuf from source:
+* [Google Protocol Buffer](https://github.com/google/protobuf) Google protocol buffer is a mandatory pre-requisite version 0.4.0 onward. We use protocol buffers to exchange configuration parameters, headers and callset/sample id to GenomicsDB row index between Java and C++. Note that Ubuntu-14.04 LTS as well as CentOS 6 and 7 releases use protobuf version 2.5.0. However, we specifically depend on protobuf version 3.0.2. We recommend to build it locally and link it using appropriate environment variables and not overwrite existing system protobuf version. To build protobuf from source:
 
         git clone https://github.com/google/protobuf/tree/3.0.x
         cd protobuf
@@ -59,7 +59,7 @@
 and build the following mandatory dependencies.
 * TileDB
 
-        git clone https://github.com/Intel-HLS/TileDB.git
+        git clone https://github.com/OmicsDataAutomation/TileDB.git
 
 * [Rapidjson library](https://github.com/miloyip/rapidjson): Parameters are passed to TileDB tools/examples through a JSON file - Rapidjson is used to parse this JSON file. The library is a header-only library - no compilation needed.
 
@@ -67,7 +67,7 @@ and build the following mandatory dependencies.
 
 * [Htslib](https://github.com/samtools/htslib) for parsing and exporting VCFs. We maintain a [fork of htslib](https://github.com/Intel-HLS/htslib) with some modifications that are needed for use with GenomicsDB.
 
-        git clone https://github.com/Intel-HLS/htslib
+        git clone https://github.com/GenomicsDB/htslib
         cd htslib
         git checkout intel_mods
         make -j 8
@@ -83,7 +83,7 @@ and build the following mandatory dependencies.
 
 * _For executables_:  If you wish to produce any of the executables provided by GenomicsDB, an MPI compiler, library and runtime are required. We have tested
 with reasonably new versions of OpenMPI, MPICH and MVAPICH2.
-    If you wish to only build the combined TileDB/GenomicsDB shared library and the Java jar (see below), an MPI compiler is not needed.
+    If you wish to only build the combined GenomicsDB shared library and the Java jar (see below), an MPI compiler is not needed.
     * On CentOS/RedHat systems:
 
             sudo yum install mpich-devel
@@ -96,7 +96,7 @@ with reasonably new versions of OpenMPI, MPICH and MVAPICH2.
 
             brew install mpich
 
-* _For importing CSV files_: If you wish to import [[CSV data into TileDB|Importing-CSVs-into-GenomicsDB]], then you need 
+* _For importing CSV files_: If you wish to import [[CSV data into GenomicsDB|Importing-CSVs-into-GenomicsDB]], then you need 
 [libcsv](https://sourceforge.net/projects/libcsv/). You also need to pass special flags while invoking make (see below).
 
     * On CentOS/RedHat systems: if you have the [EPEL repo](https://fedoraproject.org/wiki/EPEL) installed and enabled, you 
@@ -190,7 +190,7 @@ If you have downloaded and compiled the dependencies manually, use the following
 
         make MPIPATH=<mpi_package_dir>/bin/ TILEDB_DIR=<TileDB_dir> HTSDIR=<htslib_directory> RAPIDJSON_INCLUDE_DIR=<rapidjson_dir>/include BUILD=release OPENMP=1 -j 8
 
-## Java and Apache Spark interface for TileDB/GenomicsDB
+## Java and Apache Spark interface for GenomicsDB
 * With the BUILD_JAVA flag enabled, the build environment compiles both Java and Apache Spark interfaces of GenomicsDB.
 * Remember to use Java SDK version 8.
 * For GenomicsDB versions >= 0.4.0 (commit id [860400623ed44a15](https://github.com/Intel-HLS/GenomicsDB/commit/860400623ed44a155018d691c3427352b166701d) or newer), use the following steps. Otherwise use the steps described in [[Building GenomicsDB Version 0.3.0]].
@@ -203,7 +203,7 @@ If you have downloaded and compiled the dependencies manually, use the following
         #On MacOSX
         make MPIPATH=/usr/local/opt/mpich/bin/ LIBCSV_DIR=/usr/local/opt/libcsv/ OPENSSL_PREFIX_DIR=/usr/local/opt/openssl BUILD=release BUILD_JAVA=1 JNI_FLAGS="-I/System/Library/Frameworks/JavaVM.framework/Headers"
 
-    You don't need an MPI compiler and library to only build the jar and the shared TileDB/GenomicsDB library (no executables will be built).
+    You don't need an MPI compiler and library to only build the jar and the shared GenomicsDB library (no executables will be built).
 
         make BUILD=release DISABLE_MPI=1 BUILD_JAVA=1 JNI_FLAGS="-I<java_SDK_dir>/include -I<java_SDK_dir>/include/linux"
 
@@ -229,7 +229,7 @@ section:
 
 * The following libraries should be statically linked in:
     * libgcc: We use the option "-static-libgcc"
-    * stdc++: We use the option "-static-libstdc++" while building TileDB/GenomicsDB to create portable binaries. Please 
+    * stdc++: We use the option "-static-libstdc++" while building GenomicsDB to create portable binaries. Please 
 ensure that your build system has the static version of this library installed.
         * On CentOS/RedHat systems:
 
