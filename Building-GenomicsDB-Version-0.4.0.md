@@ -65,7 +65,7 @@ and build the following mandatory dependencies.
 
         git clone https://github.com/miloyip/rapidjson
 
-* [Htslib](https://github.com/samtools/htslib) for parsing and exporting VCFs. We maintain a [fork of htslib](https://github.com/Intel-HLS/htslib) with some modifications that are needed for use with GenomicsDB.
+* [Htslib](https://github.com/samtools/htslib) for parsing and exporting VCFs. We maintain a [fork of htslib](https://github.com/GenomicsDB/htslib) with some modifications that are needed for use with GenomicsDB.
 
         git clone https://github.com/GenomicsDB/htslib
         cd htslib
@@ -127,7 +127,7 @@ can install the libcsv packages using yum:
 * Get the right branch based on what you wish to do - see the other pages for which branch to get. If you do not know which branch to use, the *master* branch is your best bet.
 * To get dependencies using git submodule, run:
 
-        git clone --recursive https://github.com/Intel-HLS/GenomicsDB.git
+        git clone --recursive https://github.com/GenomicsDB/GenomicsDB.git
 
 * If you have an existing git repository and wish to pull in the latest changes:
 
