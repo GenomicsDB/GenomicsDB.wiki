@@ -4,8 +4,6 @@
 * **[[Compiling GenomicsDB|Compiling-GenomicsDB]]**
     * [[Requirements | Compiling-GenomicsDB#requirements ]]
     * [[Building | Compiling-GenomicsDB#building ]]
-        * [[Building GenomicsDB Version 0.4.0]]
-        * [[Building GenomicsDB Version 0.3.0]]
 * **Importing variant data into GenomicsDB**
     * [[Create a workspace | Create-a-TileDB-workspace]]
     * [[Importing data from VCFs/gVCFs into GenomicsDB| Importing-VCF-data-into-GenomicsDB]]
