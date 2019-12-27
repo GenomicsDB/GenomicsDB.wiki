@@ -2,8 +2,8 @@
 The sample query tools (gt_mpi_gather) provided with GenomicsDB source code return data in a JSON format. Query results may be returned as 
 _VariantCalls_ or _Variants_ depending on command line parameters passed by the user.
 
-_VariantCall_ is in some ways similar to a [GACall as defined by 
-GA4GH](http://ga4gh.org/ga4gh_api.html#/schema/org.ga4gh.GACall). A _VariantCall_ object contains information stored for 
+_VariantCall_ is in some ways similar to a [GACall as originally defined by 
+GA4GH](https://github.com/ga4gh/ga4gh-schemas/blob/master/doc/source/api/variants.rst). A _VariantCall_ object contains information stored for 
 a given sample/CallSet for a given location/genomic interval in GenomicsDB, i.e, it contains all the fields stored in the 
 corresponding GenomicsDB array cell. A sample _VariantCall_ formatted as a JSON is shown below:
 
@@ -22,8 +22,8 @@ The above example shows a _VariantCall_ object for the sample/CallSet correspond
 17384. Since the VariantCall is a deletion, it spans multiple columns and ends at column 17386 (inclusive). The _fields_ 
 field is self explanatory.
 
-_Variant_ is in some ways similar to [GAVariant as defined by 
-GA4GH](http://ga4gh.org/ga4gh_api.html#/schema/org.ga4gh.GAVariant). In the GenomicsDB implementation, a _Variant_ is a 
+_Variant_ is in some ways similar to [GAVariant as originally defined by 
+GA4GH](https://github.com/ga4gh/ga4gh-schemas/blob/master/doc/source/api/variants.rst). In the GenomicsDB implementation, a _Variant_ is a 
 set of _VariantCalls_ which meet the following properties:
 
 1. All _VariantCalls_ span the exact same column interval
