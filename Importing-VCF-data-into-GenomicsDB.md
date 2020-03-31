@@ -238,17 +238,17 @@ can lead to low performance during loading and querying (since a tile is a unit 
 * If you have a single partition (in _column_partitions_ or _row_partitions_) in your loader JSON configuration file, 
 simply run:
 
-        ./bin/vcf2tiledb <loader_json>
+        ./bin/vcf2genomicsdb <loader_json>
 
 * If you have multiple partitions, you can use MPI to create the partitions in parallel. For more information on how to 
 use MPI in the context of GenomicsDB, see [[this page|MPI-with-GenomicsDB]].
 
-        mpirun -n <num_partitions> [-hostfile <hostfile>] ./bin/vcf2tiledb <loader_json>
+        mpirun -n <num_partitions> [-hostfile <hostfile>] ./bin/vcf2genomicsdbdb <loader_json>
 
 * If you do not wish to use MPI, you can specify the rank (partition index) on the command line. For example:
 
-        ssh host0 "vcf2tiledb -r 0 <loader.json>"
-        ssh host1 "vcf2tiledb -r 1 <loader.json>"
+        ssh host0 "vcf2genomicsdb -r 0 <loader.json>"
+        ssh host1 "vcf2genomicsdb -r 1 <loader.json>"
         ....
 
-* Note that if you do not use MPI and you do not specify the rank on the command line, only the first partition's data is loaded. This is equivalent to running _vcf2tiledb_ with rank 0.
+* Note that if you do not use MPI and you do not specify the rank on the command line, only the first partition's data is loaded. This is equivalent to running _vcf2genomicsdb_ with rank 0.
