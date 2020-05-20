@@ -1,17 +1,17 @@
 ## Creating a workspace
 
-    ./bin/create_tiledb_workspace <workspace_dir>
+    ./bin/create_genomicsdb_workspace <workspace_dir>
 
 The above command will create a workspace if the _\<workspace_directory\>_ does not exist. If _\<workspace_directory\>_  
 exists, then the directory is not touched/modified.
 
 We recommend running the above command on each node sequentially _before_ running any MPI processes to import data. This 
-ensures that the workspace directory gets created in a consistent manner before any data gets imported into TileDB 
+ensures that the workspace directory gets created in a consistent manner before any data gets imported into GenomicsDB 
 arrays.
 
 ## Creating a histogram
 Given a list of VCF/CSV files, the following command will output a uniform histogram showing the number of variant calls per 
-column interval across all files. Such a histogram can be used to partition data in a balanced manner across TileDB 
+column interval across all files. Such a histogram can be used to partition data in a balanced manner across GenomicsDB 
 array instances (possibly scattered across nodes).
 
 The histogram program takes as input a configuration JSON file similar to that used by
@@ -101,7 +101,7 @@ them is less than the threshold.
 * _-p_ (optional, type: int): Specifies the index of the column partition in the _\<loader.json\>_ file for which the 
 test VCF has been produced.
 
-    A user may have partitioned his/her TileDB array into multiple instances and may produce a combined VCF for each 
+    A user may have partitioned his/her GenomicsDB array into multiple instances and may produce a combined VCF for each 
 instance separately. To compare each instance of the VCF with a golden VCF that may span the whole genome, the user can 
 pass the import configuration and the specific column partition index for which the comparison has to be performed. For 
 example, if the data is partitioned into two column ranges \[0-1.49B\] and \[1.5B-4B\] during the import process, then 
