@@ -10,7 +10,7 @@
     * [[Importing data from CSVs into GenomicsDB| Importing-CSVs-into-GenomicsDB]]
     * [[Incremental import into GenomicsDB|Incremental-import-into-GenomicsDB]]
     * [[Overlapping variant calls in a sample|Overlapping-variant-calls-in-a-sample ]]
-    * [[Java interface for importing VCF/CSV files into GenomicsDB|Java-interface-for-importing-VCF-CSV-files-into-GenomicsDB]]
+    * [[Java interface for importing VCF/CSV files into GenomicsDB|Java-interface-for-importing-VCF-and-CSV-files-into-GenomicsDB]]
     * [[Dealing with multiple GenomicsDB partitions | Dealing-with-multiple-GenomicsDB-partitions ]]
 * **[[Querying GenomicsDB|Querying-GenomicsDB]]**
     * [[Query result formats|Querying-GenomicsDB#query-result-format]]
