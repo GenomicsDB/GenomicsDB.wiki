@@ -1,19 +1,19 @@
-We provide a Java wrapper class called GenomicsDBImporter for importing data into TileDB/GenomicsDB - there are two modes of using this class. Both modes require some common parameters:
+We provide a Java wrapper class called GenomicsDBImporter for importing data into GenomicsDB - there are two modes of using this class. Both modes require some common parameters:
 * _loaderJSON_ (type: _String_): Path to loader JSON file (as described on [[this page|Importing-VCF-data-into-GenomicsDB#execution-parameters-for-the-import-program]]).
 * _rank_ (type: _int_): Rank of the process (similar to the MPI rank). When the loader JSON has multiple partitions, this parameter specifies the partition index the current process should write to. See [[ this section | Importing-VCF-data-into-GenomicsDB#running-the-program ]] for an explanation of how the rank/partition index parameter controls the loader program.
 * _lbRowIdx_ and _ubRowIdx_ (type: _long_): Lower bound and upper bound of row indexes to be imported into TileDB/GenomicsDB - useful when [[adding new samples to an existing array|Incremental-import-into-GenomicsDB]].
 
 # Mode 1: Importing VCF/CSV files
-In this mode, the functionality of the GenomicsDBImporter class is identical to the _vcf2tiledb_ executable described in the previous sections. It provides multiple variants of a function _write()_ that does the actual loading. The parameters for the _write()_ call are the four parameters described above.
+In this mode, the functionality of the GenomicsDBImporter class is identical to the _vcf2genomicsdb_ executable described in the previous sections. It provides multiple variants of a function _write()_ that does the actual loading. The parameters for the _write()_ call are the four parameters described above.
 
-Take a look at our [example code](https://github.com/Intel-HLS/GenomicsDB/blob/master/example/java/TestGenomicsDB.java) for using this interface.
+Take a look at our [example code](https://github.com/GenomicsDB/GenomicsDB/blob/master/example/java/TestGenomicsDB.java) for using this interface.
 
 ## Caveats
 For portability reasons, the native library packaged into the GenomicsDB JAR file distributed on Maven Central is built **WITHOUT** MPI and OpenMP support. Hence, when using the GenomicsDB JAR from Maven Central:
 * The loading process will be slower compared to a JAR built on your cluster/system with MPI and OpenMP enabled.
 * None of the MPI functionality described below will work.
 
-## Loading data into multiple TileDB partitions using the Java interface
+## Loading data into multiple GenomicsDB partitions using the Java interface
 We use the TestGenomicsDB class as the driver in our examples.
 ### Using MPI
 For more information on how to use MPI in the context of GenomicsDB, see [[this page|MPI-with-GenomicsDB]] first.
@@ -34,7 +34,7 @@ Note that if you do not use MPI and you do not specify the rank on the command l
 # Mode 2: Java API for importing [VariantContext](https://samtools.github.io/htsjdk/javadoc/htsjdk/htsjdk/variant/variantcontext/VariantContext.html) objects
 This mode allows developers to import data into GenomicsDB by using functions of the class GenomicsDBImporter without having to write intermediate files. For example, a variant annotation tool written in Java can use this API to directly write results to a GenomicsDB instance.
 
-A GenomicsDBImporter object can be constructed using the same parameters described in the previous section. The primary function call to load VariantContext objects is _addSortedVariantContextIterator_. This function is passed an iterator over VariantContext objects that occur in column-major order (see the [[terminology section|Basic-TileDB-GenomicsDB-terminology]]). Multiple such iterators can be provided to a GenomicsDBImporter object. The GenomicsDBImporter class uses each iterator to obtains VariantContext objects and serializes these objects into a byte buffer. The byte buffer is passed to the C++ modules of GenomicsDB. Internally, GenomicsDB will 'merge' the buffers ensuring that data is loaded in column-major order across all samples/CallSets.
+A GenomicsDBImporter object can be constructed using the same parameters described in the previous section. The primary function call to load VariantContext objects is _addSortedVariantContextIterator_. This function is passed an iterator over VariantContext objects that occur in column-major order (see the [[terminology section|Basic-GenomicsDB-terminology]]). Multiple such iterators can be provided to a GenomicsDBImporter object. The GenomicsDBImporter class uses each iterator to obtains VariantContext objects and serializes these objects into a byte buffer. The byte buffer is passed to the C++ modules of GenomicsDB. Internally, GenomicsDB will 'merge' the buffers ensuring that data is loaded in column-major order across all samples/CallSets.
 
 The user still needs to provide [[information about callsets | Importing-VCF-data-into-GenomicsDB#samplescallsets]] while using the API. Each VariantContext object has a corresponding VCF header. The header may contain multiple samples/CallSets. The user must provide a unique name and a unique TileDB row index for each sample/CallSet. There are two ways of providing this information which are described later in the section.
 
@@ -101,6 +101,6 @@ Note that the above file is only needed by our example driver program and not re
 ## Possible sources of error (specific to the Java API):
 * You cannot use a GenomicsDBImporter object for anything once the _importBatch()_ function has been called. If you do,  the program will fail with an exception.
 * Each iterator provided must traverse VariantContext objects in column major order. So, if chromosomes "1", "2" and "3" are laid out in that order in the TileDB column space and an iterator provides VariantContext objects from chromosomes "1", "3" and "2" (in that order), then the column major order is violated and the program will fail with an exception.
-* In a [[ multi-partition TileDB/GenomicsDB array | GenomicsDB-setup-in-a-multi-node-cluster]], a given GenomicsDBImporter object loads data into a single partition (as specified by the _rank_ parameter). If a VariantContext object that does not belong to the current partition is encountered, the program will fail with an exception.
+* In a [[ multi-partition GenomicsDB array | GenomicsDB-setup-in-a-multi-node-cluster]], a given GenomicsDBImporter object loads data into a single partition (as specified by the _rank_ parameter). If a VariantContext object that does not belong to the current partition is encountered, the program will fail with an exception.
 
   The parameter _ignore_cells_not_in_partition_ can be set to true in the [[ loader JSON file | Importing-VCF-data-into-GenomicsDB#execution-parameters-for-the-import-program ]] - this will cause the import program to silently ignore VariantContext objects that do not belong to the current partition.
