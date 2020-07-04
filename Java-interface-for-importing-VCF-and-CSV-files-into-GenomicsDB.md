@@ -1,7 +1,7 @@
 We provide a Java wrapper class called GenomicsDBImporter for importing data into GenomicsDB - there are two modes of using this class. Both modes require some common parameters:
 * _loaderJSON_ (type: _String_): Path to loader JSON file (as described on [[this page|Importing-VCF-data-into-GenomicsDB#execution-parameters-for-the-import-program]]).
 * _rank_ (type: _int_): Rank of the process (similar to the MPI rank). When the loader JSON has multiple partitions, this parameter specifies the partition index the current process should write to. See [[ this section | Importing-VCF-data-into-GenomicsDB#running-the-program ]] for an explanation of how the rank/partition index parameter controls the loader program.
-* _lbRowIdx_ and _ubRowIdx_ (type: _long_): Lower bound and upper bound of row indexes to be imported into TileDB/GenomicsDB - useful when [[adding new samples to an existing array|Incremental-import-into-GenomicsDB]].
+* _lbRowIdx_ and _ubRowIdx_ (type: _long_): Lower bound and upper bound of row indexes to be imported into GenomicsDB - useful when [[adding new samples to an existing array|Incremental-import-into-GenomicsDB]].
 
 # Mode 1: Importing VCF/CSV files
 In this mode, the functionality of the GenomicsDBImporter class is identical to the _vcf2genomicsdb_ executable described in the previous sections. It provides multiple variants of a function _write()_ that does the actual loading. The parameters for the _write()_ call are the four parameters described above.
@@ -36,7 +36,7 @@ This mode allows developers to import data into GenomicsDB by using functions of
 
 A GenomicsDBImporter object can be constructed using the same parameters described in the previous section. The primary function call to load VariantContext objects is _addSortedVariantContextIterator_. This function is passed an iterator over VariantContext objects that occur in column-major order (see the [[terminology section|Basic-GenomicsDB-terminology]]). Multiple such iterators can be provided to a GenomicsDBImporter object. The GenomicsDBImporter class uses each iterator to obtains VariantContext objects and serializes these objects into a byte buffer. The byte buffer is passed to the C++ modules of GenomicsDB. Internally, GenomicsDB will 'merge' the buffers ensuring that data is loaded in column-major order across all samples/CallSets.
 
-The user still needs to provide [[information about callsets | Importing-VCF-data-into-GenomicsDB#samplescallsets]] while using the API. Each VariantContext object has a corresponding VCF header. The header may contain multiple samples/CallSets. The user must provide a unique name and a unique TileDB row index for each sample/CallSet. There are two ways of providing this information which are described later in the section.
+The user still needs to provide [[information about callsets | Importing-VCF-data-into-GenomicsDB#samplescallsets]] while using the API. Each VariantContext object has a corresponding VCF header. The header may contain multiple samples/CallSets. The user must provide a unique name and a unique GenomicsDB row index for each sample/CallSet. There are two ways of providing this information which are described later in the section.
 
 Typically, the caller code will look similar to:
 
@@ -56,8 +56,8 @@ Typically, the caller code will look similar to:
 * _sampleIndexToInfo_ (type: _Map\<Integer, GenomicsDBImporter.SampleInfo\>_):   Holds sample/CallSet mapping information.
   * Map key (type: _Integer_): Index of the sample/CallSet in the VCF header. This is identical to the parameter [[ idx_in_file explained previously | Importing-VCF-data-into-GenomicsDB#samplescallsets]]. If the header has _N_ samples, but the map has _M_ entries, _M_ \< _N_, then only the samples/CallSets specified in the Map will be imported into GenomicsDB.
   * Map value (type: _GenomicsDBImporter.SampleInfo_): Contains two pieces of information
-    * name (type: _String_): Name of the sample/CallSet - must be unique across all samples/CallSets in the TileDB/GenomicsDB array.
-    * rowIdx (type: _long_): Row index of the sample/CallSets in the TileDB array - must be unique across all samples/CallSets.
+    * name (type: _String_): Name of the sample/CallSet - must be unique across all samples/CallSets in the GenomicsDB array.
+    * rowIdx (type: _long_): Row index of the sample/CallSets in the GenomicsDB array - must be unique across all samples/CallSets.
 
   Sample information objects can be constructed by invoking the constructor `GenomicsDBImporter.SampleInfo sampleInfo(name, rowIdx);`.
 
@@ -96,7 +96,7 @@ The JSON file _stream_name_to_filename.json_ contains entries of the form _\<str
         "HG01598_stream": "/data/HG001598.vcf.gz"
     }
 
-Note that the above file is only needed by our example driver program and not required for general use of the API. The driver opens the VCF files, creates iterators and uses the GenomicsDBImporter API to load data into the TileDB/GenomicsDB array.
+Note that the above file is only needed by our example driver program and not required for general use of the API. The driver opens the VCF files, creates iterators and uses the GenomicsDBImporter API to load data into the GenomicsDB array.
 
 ## Possible sources of error (specific to the Java API):
 * You cannot use a GenomicsDBImporter object for anything once the _importBatch()_ function has been called. If you do,  the program will fail with an exception.
