@@ -18,6 +18,7 @@
     * [[Combined gVCF Java interface|Querying-GenomicsDB#javajni-interface]]
     * [[Combined gVCF Spark interface|Querying-GenomicsDB#using-sparktm-for-multi-node-querying]]
     * [[Combined gVCF options|Combined-VCF-options]]
+* **[[Reading VCF files directly from S3 or GCS|Reading-VCF-files-directly-from-S3-or-GCS-or-over-http]]**
 * **[[HDFS or S3 or GCS support in GenomicsDB|Cloud-URI-support-in-GenomicsDB]]**
 * **[[MPI with GenomicsDB|MPI-with-GenomicsDB]]**
 * **[[GenomicsDB utilities|GenomicsDB-utilities]]**
