@@ -243,7 +243,7 @@ simply run:
 * If you have multiple partitions, you can use MPI to create the partitions in parallel. For more information on how to 
 use MPI in the context of GenomicsDB, see [[this page|MPI-with-GenomicsDB]].
 
-        mpirun -n <num_partitions> [-hostfile <hostfile>] ./bin/vcf2genomicsdbdb <loader_json>
+        mpirun -n <num_partitions> [-hostfile <hostfile>] ./bin/vcf2genomicsdb <loader_json>
 
 * If you do not wish to use MPI, you can specify the rank (partition index) on the command line. For example:
 
