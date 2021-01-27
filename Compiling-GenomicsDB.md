@@ -299,3 +299,10 @@ The default version of Spark used in GenomicsDB is 3.0.1 with Scala 2.12. If you
 ```
 cmake <source_dir> -CMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=<install_dir> -DBUILD_JAVA=True -DGENOMICSDB_SPARK_PROFILE=spark2
 ```
+
+## Building with Java 11
+GenomicsDB uses Java 8 as the default; all distributable jars are compiled with Java 8. If you would like to compile with Java 11 (compatible with Spark 3.0.1 only), please use the GENOMICSDB_SPARK_PROFILE macro in cmake as:
+```
+cmake <source_dir> -CMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=<install_dir> -DBUILD_JAVA=True -DGENOMICSDB_SPARK_PROFILE=java11
+```
+Note that for now Java 11 is not supported in `gatk`, so a genomicsdb jar compiled with Java 11 is not compatible with `gatk`.  
