@@ -114,10 +114,10 @@ _unsorted_csv_files_.
 
 ## Running the program
 
-        ./bin/vcf2tiledb <loader_json>
+        ./bin/vcf2genomicsdb <loader_json>
 
 Specifying a temporary directory to store sorted CSV files:
 
-        ./bin/vcf2tiledb -T <tmp_directory> <loader_json>
+        ./bin/vcf2genomicsdb -T <tmp_directory> <loader_json>
 
 You can use MPI to [[import data in parallel across nodes|Importing-VCF-data-into-GenomicsDB#running-the-program]].
